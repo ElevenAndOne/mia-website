@@ -1,0 +1,24 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+.vite-react-ssg-temp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Playwright MCP test artifacts
+.playwright-mcp
+
+# Editor / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Env
+.env
+.env.*
+!.env.example

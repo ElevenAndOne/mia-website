@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+/*
+  Mia design tokens — extracted directly from the Figma file
+  "Mia - Brand Development" (Landing Page 2026).
+  Tailwind v4 CSS-first theme: every token below becomes a utility,
+  e.g. --color-accent -> bg-accent/text-accent, --font-serif -> font-serif.
+*/
+@theme {
+  /* Type */
+  --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Surfaces */
+  --color-cream: #f0eee9;
+  --color-paper: #f9f9f9;
+  --color-night: #040b1d;
+
+  /* Ink */
+  --color-ink: #0e131a;
+  --color-ink-soft: #151a22;
+  --color-ink-muted: #5a6188;
+  --color-ink-faint: #8c93b0;
+
+  /* Brand accents */
+  --color-accent: #e15d44; /* orange — primary accent / italic words */
+  --color-lime: #babc72; /* olive-lime — CTA buttons */
+  --color-gold: #f4c247; /* "giants" */
+  --color-sky: #8398ca; /* campaigns band */
+  --color-pink: #e499ba;
+  --color-rose: #c54966;
+  --color-mauve: #9f8286;
+  --color-teal: #44b8ab;
+  --color-peach: #ffbe98;
+
+  /* Layout */
+  --spacing-gutter: 1.5rem;
+  --breakpoint-xs: 25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+  }
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-cream);
+  }
+  /* Instrument Serif only ships italic at the display sizes we use it; bias to italic */
+  .font-serif {
+    font-style: italic;
+  }
+}
+
+@layer components {
+  /* Centered content column matching the 1320px Figma grid */
+  .container-page {
+    width: 100%;
+    max-width: 82.5rem; /* 1320px */
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 48rem) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Monospace eyebrow label used above every section heading */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+}
