@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ButtonPrimary } from './ui'
+import { ButtonPrimary } from '../primitives'
 
 const LINKS = [
   { label: 'How it works', href: '#how-it-works' },
@@ -11,14 +11,14 @@ const LINKS = [
 function Wordmark() {
   return (
     <a href="#top" className="flex items-center" aria-label="Mia home">
-      <span className="grid h-11 w-12 place-items-center rounded-2xl bg-ink text-[20px] font-medium leading-none text-cream">
+      <span className="grid h-11 w-11 place-items-center rounded-xl bg-ink text-[20px] font-medium leading-none text-paper">
         Mia
       </span>
     </a>
   )
 }
 
-export default function Nav() {
+export default function SiteNav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -32,19 +32,16 @@ export default function Nav() {
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled ? 'border-ink/10 bg-cream/85 backdrop-blur-md' : 'border-transparent bg-cream/70 backdrop-blur-sm'
+        scrolled ? 'border-line bg-paper/85 backdrop-blur-md' : 'border-transparent bg-paper/70 backdrop-blur-sm'
       }`}
     >
-      <nav className="container-page flex h-[72px] items-center justify-between" aria-label="Primary">
+      <nav className="container flex h-[72px] items-center justify-between" aria-label="Primary">
         <Wordmark />
 
         <ul className="hidden items-center gap-8 md:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
-              <a
-                href={l.href}
-                className="text-[15px] text-ink/80 transition-colors hover:text-ink"
-              >
+              <a href={l.href} className="text-[15px] text-muted transition-colors hover:text-ink">
                 {l.label}
               </a>
             </li>
@@ -76,17 +73,12 @@ export default function Nav() {
         </button>
       </nav>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="border-t border-ink/10 bg-cream md:hidden">
-          <ul className="container-page flex flex-col py-4">
+        <div className="border-t border-line bg-paper md:hidden">
+          <ul className="container flex flex-col py-4">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 text-base text-ink/90"
-                >
+                <a href={l.href} onClick={() => setOpen(false)} className="block py-3 text-base text-ink">
                   {l.label}
                 </a>
               </li>

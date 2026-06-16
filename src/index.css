@@ -1,42 +1,99 @@
 @import 'tailwindcss';
 
 /*
-  Mia design tokens — extracted directly from the Figma file
-  "Mia - Brand Development" (Landing Page 2026).
-  Tailwind v4 CSS-first theme: every token below becomes a utility,
-  e.g. --color-accent -> bg-accent/text-accent, --font-serif -> font-serif.
+  Mia — Playground wireframe reconstruction.
+
+  Design tokens follow the "Three Acts" Webflow framework
+  (three-acts-8077b62f674ce29c05c907f41658.webflow.io): a client-first style
+  system of fluid clamp() spacing/width/type scales plus a two-width container.
+  Typography keeps the Mia brand families from the Figma "Primitive 2.0"
+  collection (Bricolage Grotesque / Instrument Serif / JetBrains Mono).
+
+  Rendered as a neutral grayscale wireframe — structure + copy are 1:1 with the
+  Figma "Page" frame, colour is reduced to the Three Acts neutral ramp.
 */
 @theme {
-  /* Type */
+  /* ---- Type families (Mia brand) ---- */
   --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
 
-  /* Surfaces */
-  --color-cream: #f0eee9;
-  --color-paper: #f9f9f9;
-  --color-night: #040b1d;
+  /* ---- Three Acts neutral ramp ---- */
+  --color-neutral-50: #fcfcfd;
+  --color-neutral-100: #f1f2f5;
+  --color-neutral-200: #ccd0d6;
+  --color-neutral-300: #616873;
+  --color-neutral-400: #313a46;
+  --color-neutral-500: #0f131a;
+  --color-white: #ffffff;
+  --color-black: #000000;
 
-  /* Ink */
-  --color-ink: #0e131a;
-  --color-ink-soft: #151a22;
-  --color-ink-muted: #5a6188;
-  --color-ink-faint: #8c93b0;
+  /* Semantic aliases (what the components actually reference) */
+  --color-paper: #f0eee9; /* page background — warm cream (Figma "Page" fill) */
+  --color-surface: #f1f2f5; /* placeholder + card fill */
+  --color-line: #ccd0d6; /* hairline borders */
+  --color-muted: #616873; /* secondary text / labels */
+  --color-ink-soft: #313a46;
+  --color-ink: #0f131a; /* primary text */
 
-  /* Brand accents */
-  --color-accent: #e15d44; /* orange — primary accent / italic words */
-  --color-lime: #babc72; /* olive-lime — CTA buttons */
-  --color-gold: #f4c247; /* "giants" */
-  --color-sky: #8398ca; /* campaigns band */
-  --color-pink: #e499ba;
-  --color-rose: #c54966;
-  --color-mauve: #9f8286;
-  --color-teal: #44b8ab;
-  --color-peach: #ffbe98;
+  /* ---- Mia brand accents (sampled from the Figma "Page" frame) ---- */
+  --color-accent: #babc72; /* olive — primary button / brand accent */
+  --color-accent-strong: #a8aa61; /* olive, hover state */
+  --color-coral: #e15d44; /* eyebrow rules + warm accent */
+  --color-periwinkle: #8398ca; /* "turns complexity" section + data cards */
+  --color-mauve: #9f8286; /* capability card borders */
+  --color-darkness: #040b1d; /* text on olive accent */
 
-  /* Layout */
-  --spacing-gutter: 1.5rem;
-  --breakpoint-xs: 25rem;
+  /* ---- Fluid type scale (Three Acts) ---- */
+  --text-display: clamp(2.5rem, 1.46rem + 4.9vw, 5.25rem);
+  --text-display--line-height: 1;
+  --text-h1: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  --text-h1--line-height: 1.04;
+  --text-h2: clamp(2rem, 1.39rem + 1.79vw, 3.125rem);
+  --text-h2--line-height: 1.06;
+  --text-h3: clamp(1.5rem, 1.21rem + 1.43vw, 2.5rem);
+  --text-h3--line-height: 1.1;
+  --text-h4: clamp(1.35rem, 1.16rem + 0.93vw, 1.5rem);
+  --text-h4--line-height: 1.2;
+  --text-h5: clamp(1.25rem, 1.18rem + 0.36vw, 1.5rem);
+  --text-h5--line-height: 1.25;
+  --text-lead: clamp(1.125rem, 1.02rem + 0.55vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+
+  /* ---- Fluid spacing scale (Three Acts) → p-md, gap-lg, mt-xhg … ---- */
+  --spacing-xxsm: 0.25rem;
+  --spacing-xsm: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-bg: clamp(1.125rem, 0.96rem + 0.47vi, 1.25rem);
+  --spacing-xbg: clamp(1.375rem, 1.21rem + 0.47vi, 1.5rem);
+  --spacing-xxbg: clamp(1.625rem, 1.46rem + 0.47vi, 1.75rem);
+  --spacing-lg: clamp(2.125rem, 1.62rem + 1.42vi, 2.5rem);
+  --spacing-xlg: clamp(2.5rem, 1.83rem + 1.89vi, 3rem);
+  --spacing-xxlg: clamp(3.5rem, 2.83rem + 1.89vi, 4rem);
+  --spacing-xxxlg: clamp(4.25rem, 3.25rem + 2.83vi, 5rem);
+  --spacing-hg: clamp(5rem, 3.66rem + 3.77vi, 6rem);
+  --spacing-xhg: clamp(6.5rem, 4.49rem + 5.66vi, 8rem);
+
+  /* ---- Radii (Three Acts) ---- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+@layer theme {
+  :root {
+    /* Container system — two widths, mirroring the Figma "Section + Container"
+       pattern: a default 1352px column and a wider 1496px column. The fluid
+       inner margin follows Three Acts' clamp(1rem … 4rem)-style gutter. */
+    --container-margin: clamp(1.25rem, 0.5rem + 3vw, 4.5rem);
+    --container-width: 84.5rem; /* 1352px — default */
+    --container-width-wide: 93.5rem; /* 1496px — wide variant */
+    --section-space: clamp(4rem, 2.4rem + 6.4vw, 8rem);
+  }
 }
 
 @layer base {
@@ -46,41 +103,57 @@
     text-rendering: optimizeLegibility;
   }
   body {
-    background-color: var(--color-cream);
+    background-color: var(--color-paper);
     color: var(--color-ink);
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     font-synthesis-weight: none;
   }
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-cream);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
   }
-  /* Instrument Serif only ships italic at the display sizes we use it; bias to italic */
+  /* Instrument Serif only ships an italic that reads well at display sizes. */
   .font-serif {
     font-style: italic;
   }
 }
 
 @layer components {
-  /* Centered content column matching the 1320px Figma grid */
-  .container-page {
-    width: 100%;
-    max-width: 82.5rem; /* 1320px */
-    margin-inline: auto;
-    padding-inline: 1.5rem;
-  }
-  @media (min-width: 48rem) {
-    .container-page {
-      padding-inline: 2.5rem;
-    }
+  /* Full-bleed section wrapper — vertical rhythm only. Pair with .container. */
+  .section {
+    position: relative;
+    padding-block: var(--section-space);
   }
 
-  /* Monospace eyebrow label used above every section heading */
+  /* Centered max-width column. `.container.wide` switches to the wide variant. */
+  .container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--container-margin);
+  }
+  .container.wide {
+    max-width: var(--container-width-wide);
+  }
+
+  /* Monospace eyebrow label with the short leading rule from the Figma design. */
   .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-ink-muted);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background-color: var(--color-coral);
+  }
+  .eyebrow.no-rule::before {
+    display: none;
   }
 }
